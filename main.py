@@ -16,31 +16,31 @@ def generatePassword():
         final.append(r.choice(characters))
 
     return ''.join(final)
-        
+
 def showPassword():
     try:
         passwordToShow = generatePassword()
         resultPassword.configure(text=passwordToShow)
         resultLabel.configure(text="")
     except Exception:
-        resultLabel.configure(text=f"Erro ao gerar senha")
+        resultLabel.configure(text="Error generating password")
 
 def copyPassword():
     try:
         passwordToCopy = resultPassword.cget("text")
 
         if not passwordToCopy:
-            resultLabel.configure(text="Gere uma senha primeiro!")
+            resultLabel.configure(text="Generate a password first!")
             return
 
         pyC.copy(passwordToCopy)
-        resultLabel.configure(text="Senha copiada!")
+        resultLabel.configure(text="Password copied!")
 
     except Exception:
-        resultLabel.configure(text=f"Erro ao copiar senha")
+        resultLabel.configure(text="Error copying password")
 
 def updateSizeLabel(value):
-    sizeLabel.configure(text=f"Tamanho da senha: {int(value)}")
+    sizeLabel.configure(text=f"Password Length: {int(value)}")
 
 ctk.set_appearance_mode("dark")
 ctk.set_default_color_theme("blue")
@@ -58,13 +58,13 @@ title = ctk.CTkLabel(
 specialSwitch = ctk.CTkSwitch(
     app,
     font=("Arial", 18),
-    text="Incluir caracteres especiais"
+    text="Include Special Characters"
 )
 
 sizeLabel = ctk.CTkLabel(
     app,
     font=("Arial", 18),
-    text="Tamanho da senha: 13"
+    text="Password Length: 13"
 )
 
 sizeSlider = ctk.CTkSlider(
@@ -78,7 +78,7 @@ sizeSlider = ctk.CTkSlider(
 genButton = ctk.CTkButton(
     app,
     font=("Arial", 26),
-    text="Gerar Senha",
+    text="Generate Password",
     width=130,
     height=40,
     corner_radius=10,
@@ -94,7 +94,7 @@ resultPassword = ctk.CTkLabel(
 copyButton = ctk.CTkButton(
     app,
     font=("Arial", 26),
-    text="Copiar Senha",
+    text="Copy Password",
     width=130,
     height=40,
     corner_radius=10,
