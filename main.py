@@ -1,18 +1,22 @@
-import random as r
+import secrets as r
 import customtkinter as ctk
 import string as s
 import pyperclip as pyC
 
 def generatePassword():
-    letters = r.choices(s.ascii_letters, k=10)
-    digits = r.choices(s.digits, k=5)
-    special = r.choices("@!#$*", k=5)
+    characters = s.ascii_letters + s.digits
+    size = int(sizeSlider.get())
 
-    final = letters + digits + special
-    r.shuffle(final)
+    if specialSwitch.get() == 1:
+        characters += "@!#$*"
+
+    final = []
+
+    for i in range(size):
+        final.append(r.choice(characters))
 
     return ''.join(final)
-
+        
 def showPassword():
     try:
         passwordToShow = generatePassword()
@@ -35,17 +39,40 @@ def copyPassword():
     except Exception:
         resultLabel.configure(text=f"Erro ao copiar senha")
 
+def updateSizeLabel(value):
+    sizeLabel.configure(text=f"Tamanho da senha: {int(value)}")
+
 ctk.set_appearance_mode("dark")
 ctk.set_default_color_theme("blue")
 
 app = ctk.CTk()
 app.title("Secure Password Generator")
-app.geometry("600x400")
+app.geometry("600x600")
 
 title = ctk.CTkLabel(
     app,
     font=("Arial", 28),
     text="Secure Password Generator"
+)
+
+specialSwitch = ctk.CTkSwitch(
+    app,
+    font=("Arial", 18),
+    text="Incluir caracteres especiais"
+)
+
+sizeLabel = ctk.CTkLabel(
+    app,
+    font=("Arial", 18),
+    text="Tamanho da senha: 13"
+)
+
+sizeSlider = ctk.CTkSlider(
+    app,
+    from_=6,
+    to=20,
+    number_of_steps=14,
+    command=updateSizeLabel
 )
 
 genButton = ctk.CTkButton(
@@ -81,9 +108,14 @@ resultLabel = ctk.CTkLabel(
 )
 
 title.pack(pady=20)
+specialSwitch.pack(pady=20)
+sizeLabel.pack(pady=20)
+sizeSlider.pack(pady=20)
 genButton.pack(pady=20)
 resultPassword.pack(pady=20)
 copyButton.pack(pady=20)
 resultLabel.pack(pady=20)
+
+sizeSlider.set(13)
 
 app.mainloop()
